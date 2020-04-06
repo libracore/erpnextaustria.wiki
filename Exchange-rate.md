@@ -26,7 +26,7 @@ Use a call like the following to get the current rate:
         },
         callback: function(r) {
             if (r.message) {
-                exchange_rate = r.message;
+                var exchange_rate = r.message;
                 console.log("1 EUR = " + exchange_rate + " CHF");
             } 
         }
