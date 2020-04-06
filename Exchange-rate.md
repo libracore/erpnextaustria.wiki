@@ -1,0 +1,33 @@
+Since v0.6.0, there is a feature included that allows to get the daily currency exchange rate from the Austrian National Bank (https://www.oenb.at).
+
+# Function
+The function can be called from server or client side.
+
+## bench call
+Running
+
+    $ bench execute erpnextaustria.erpnextaustria.utils.get_eur_exchange_rate --kwargs "{'currency': 'CHF'}"
+
+will return x, where 1 EUR = x CHF.
+
+## Python call
+Use a code like the following to read the current rate:
+
+    from erpnextaustria.erpnextaustria.utils import get_eur_exchange_rate
+    exchange_rate = get_eur_exchange_rate("CHF")
+
+## JavaScript call
+Use a call like the following to get the current rate:
+
+    frappe.call({
+        method: 'erpnextaustria.erpnextaustria.utils.get_eur_exchange_rate',
+        args: {
+            'currency': 'CHF'
+        },
+        callback: function(r) {
+            if (r.message) {
+                exchange_rate = r.message;
+                console.log("1 EUR = " + exchange_rate + " CHF");
+            } 
+        }
+    });
