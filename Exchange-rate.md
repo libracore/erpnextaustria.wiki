@@ -14,6 +14,8 @@ You can also directly import the exchange rates into the Currency Exchange list:
 
     $ bench execute erpnextaustria.erpnextaustria.utils.read_exchange_rates --kwargs "{'currencies': ['CHF']}"
 
+In the list, you can specify the exchange rates that should be imported.
+
 ## Python call
 Use a code like the following to read the current rate:
 
