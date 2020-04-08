@@ -10,6 +10,10 @@ Running
 
 will return x, where 1 EUR = x CHF.
 
+You can also directly import the exchange rates into the Currency Exchange list:
+
+    $ bench execute erpnextaustria.erpnextaustria.utils.read_exchange_rates --kwargs "{'currencies': ['CHF']}"
+
 ## Python call
 Use a code like the following to read the current rate:
 
@@ -31,3 +35,8 @@ Use a call like the following to get the current rate:
             } 
         }
     });
+
+# Automation
+If you want to import the exchange rates on an interval, for example always on the first day of the month and have it available in the system, add the following to your crontab ($ sudo crontab -e)
+
+    1 0 * 1 * cd /home/frappe/frappe-bench && /usr/local/bin/bench execute erpnextaustria.erpnextaustria.utils.read_exchange_rates --kwargs "{'currencies': ['CHF']}"
